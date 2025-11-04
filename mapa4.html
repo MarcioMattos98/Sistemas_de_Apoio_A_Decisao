@@ -22,8 +22,8 @@
 		  margin-top: 20px;
 		  float:left;
 		}
-    </style>
-    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+	</style>
+	<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
 </head>
 
 <body>
@@ -35,71 +35,69 @@
 	<div style="display:none;">
 		<img id="mapa" width="220" height="277" src="mapa.png">
 	</div>
-    <br>
+	<br>
 	<canvas width="800" height="400"
-			 id="canvas"> <!-- style="background-color: white" -->
+			 id="canvas">
 	</canvas>
 	<br>
 
 	<script type="text/javascript">
-	    
-	    function circulo(x, y, cor){
-	    	var c = document.getElementById('canvas');
-	    	var ctx = c.getContext('2d');
+		
+		function circulo(x, y, cor){
+			var c = document.getElementById('canvas');
+			var ctx = c.getContext('2d');
 			var radius = 10;
 			 
 			ctx.save();
 			ctx.beginPath();
 			ctx.arc(x, y, radius, 0, 2 * Math.PI, false);
-			ctx.restore();
 			ctx.fillStyle = cor;
 			ctx.fill();
 			ctx.lineWidth = 2;
 			ctx.strokeStyle = 'black';
 			ctx.stroke();
-	    }
-	    function triangulo(x, y, cor){
-	    	var c = document.getElementById('canvas');
-	    	var ctx = c.getContext('2d');
-  			ctx.save();
-  			ctx.beginPath();
-  			ctx.fillStyle = cor;
-  			ctx.moveTo(x, y - 25);
-  			ctx.lineTo(x - 25, y + 25);
-  			ctx.lineTo(x + 25, y + 25);
-            ctx.closePath();
-  			ctx.fill();
-            ctx.strokeStyle = 'black';
-  			ctx.stroke();
-	    }
-
-        function retangulo(x, y , cor){
-            var c = document.getElementById('canvas');
-            var ctx = c.getContext('2d');
-            ctx.save();
-            ctx.beginPath();
-            ctx.fillStyle = cor;
-            ctx.moveTo(x - 50, y - 25);            
-            ctx.lineTo(x + 50, y - 25);
-            ctx.lineTo(x + 50, y + 25);
-            ctx.lineTo(x - 50, y + 25);
-            ctx.closePath();
-            ctx.fill();
-            ctx.strokeStyle = 'black';
-            ctx.stroke();
-        }
-	        
-		
-
-	    function getMousePosition(canvas, event) {
-			let rect = canvas.getBoundingClientRect();
-			let x = event.clientX - rect.left;
-			let y = event.clientY - rect.top;      
-			           	
-
+			ctx.restore();
 		}
 
-        
+		function triangulo(x, y, cor){
+			var c = document.getElementById('canvas');
+			var ctx = c.getContext('2d');
+			ctx.save();
+			ctx.beginPath();
+			ctx.fillStyle = cor;
+			ctx.moveTo(x, y - 25);
+			ctx.lineTo(x - 25, y + 25);
+			ctx.lineTo(x + 25, y + 25);
+			ctx.closePath();
+			ctx.fill();
+			ctx.strokeStyle = 'black';
+			ctx.stroke();
+			ctx.restore();
+		}
+
+		function retangulo(x, y , cor){
+			var c = document.getElementById('canvas');
+			var ctx = c.getContext('2d');
+			ctx.save();
+			ctx.beginPath();
+			ctx.fillStyle = cor;
+			ctx.moveTo(x - 50, y - 25); 		 
+			ctx.lineTo(x + 50, y - 25);
+			ctx.lineTo(x + 50, y + 25);
+			ctx.lineTo(x - 50, y + 25);
+			ctx.closePath();
+			ctx.fill();
+			ctx.strokeStyle = 'black';
+			ctx.stroke();
+			ctx.restore();
+		}
+		
+		
+		function getMousePosition(canvas, event) {
+			let rect = canvas.getBoundingClientRect();
+			let x = event.clientX - rect.left;
+			let y = event.clientY - rect.top; 		 
+		}
 
 		let canvasElem = document.querySelector("canvas");
 
@@ -113,13 +111,39 @@
 		  ctx = canvas.getContext("2d");
 		  ctx.drawImage(image, 0, 0);
 		});
+
 		function drawMap(){
 			canvas = document.getElementById("canvas");
 			ctx = canvas.getContext("2d");
 			ctx.drawImage(image, 0, 0);
 		}
+
+		const listaDeFormas = [circulo, triangulo, retangulo];
+		const listaDeCores = [
+			'red', 'blue', 'green', 'orange', 'purple', 
+			'cyan', 'magenta', 'yellow', 'brown', 'pink'
+		];
+		
+		const canvasEx4 = document.getElementById('canvas');
+
+		function desenharFormaAleatoria() {
+			const indiceForma = Math.floor(Math.random() * listaDeFormas.length);
+			const formaSorteada = listaDeFormas[indiceForma];
+			const indiceCor = Math.floor(Math.random() * listaDeCores.length);
+			const corSorteada = listaDeCores[indiceCor];
+			const margem = 50;
+			
+			const xMax = canvasEx4.width - margem; 
+			const xMin = margem;
+			const x = Math.random() * (xMax - xMin) + xMin;
+			const yMax = canvasEx4.height - margem;
+			const yMin = margem;
+			const y = Math.random() * (yMax - yMin) + yMin;
+			formaSorteada(x, y, corSorteada);
+		}
+
+		setInterval(desenharFormaAleatoria, 5000);
 	</script>
 </body>
 
 </html>
-
